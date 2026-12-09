@@ -17,7 +17,7 @@ No external geometry, mesh, CAD, rendering, JSON, or HTTP library is used.
 |---|---|
 | Rust LOC (source + tests + examples + bench + fuzz) | 18,142 |
 | Hand-written source including JS/CSS/HTML | ~19,300 |
-| Commits | 101 |
+| Commits | 102 |
 | Tests | 328 |
 | Integration test files | 38 |
 | Library source files with embedded unit tests | 33 of 44 |
