@@ -115,6 +115,7 @@ fn required_deliverables_exist() {
         "LICENSE",
         "CHANGELOG.md",
         "LIMITATIONS.md",
+        "FINAL_REPORT.md",
         "docs/architecture.md",
         "docs/numerics.md",
         "docs/formats.md",
