@@ -48,6 +48,7 @@ No CDN, web font, image, or external asset is used.
 | POST | `/api/cam` | 2.5D toolpath, interference, G-code |
 | POST | `/api/model` | rebuild a parametric plate with a hole |
 | POST | `/api/boolean` | union/subtract/intersect two library parts |
+| GET | `/api/report?part=` | DFM report and heatmap JSON |
 | GET | `/api/health` | version and liveness |
 
 Request bodies are JSON. Errors are JSON objects with an `error` string and an

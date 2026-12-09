@@ -208,6 +208,7 @@ fn handle_connection(stream: &mut TcpStream, token: &str) -> Result<(), StudioEr
         ("POST", "/api/cam") => parse_json_body(&request).and_then(|body| api_cam(&body)),
         ("POST", "/api/model") => parse_json_body(&request).and_then(|body| api_model(&body)),
         ("POST", "/api/boolean") => parse_json_body(&request).and_then(|body| api_boolean(&body)),
+        ("GET", "/api/report") => api_report(&request),
         ("GET", "/api/health") => {
             let mut v = Value::object();
             v.set("ok", Value::Bool(true));
@@ -322,6 +323,50 @@ fn bounds_json(b: Bounds3) -> Value {
         Value::num(b.max.y),
         Value::num(b.max.z),
     ])
+}
+
+fn api_report(request: &Request) -> Result<Value, StudioError> {
+    let part_id = request.query.get("part").map(String::as_str).unwrap_or("bracket");
+    let min_wall = query_number(&request.query, "min_wall", 1.0)?;
+    let min_draft = query_number(&request.query, "min_draft", 1.0)?;
+    let tool = query_number(&request.query, "tool", 2.0)?;
+    let max_samples = query_number(&request.query, "max_samples", 20_000.0)? as usize;
+    let mesh = part_mesh(part_id)?;
+    let report = analyze_dfm(
+        &mesh,
+        DfmOptions {
+            min_wall_thickness: min_wall,
+            min_draft_deg: min_draft,
+            tool_radius: tool,
+            max_samples: max_samples.clamp(1, 2_000_000),
+            ..DfmOptions::default()
+        },
+    )?;
+    let mut out = Value::object();
+    out.set("part", Value::str(part_id));
+    out.set("analysis", report.to_json());
+    out.set("mesh", mesh_json(&mesh, Some(&report)));
+    Ok(out)
+}
+
+fn query_number(
+    query: &HashMap<String, String>,
+    key: &str,
+    default: f64,
+) -> Result<f64, StudioError> {
+    match query.get(key) {
+        None => Ok(default),
+        Some(text) => {
+            let value = text
+                .parse::<f64>()
+                .map_err(|_| StudioError::InvalidRequest(format!("{key} must be a number")))?;
+            if value.is_finite() {
+                Ok(value)
+            } else {
+                Err(StudioError::InvalidRequest(format!("{key} is not finite")))
+            }
+        }
+    }
 }
 
 fn api_analyze(body: &Value) -> Result<Value, StudioError> {

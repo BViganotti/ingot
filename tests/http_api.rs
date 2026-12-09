@@ -97,6 +97,25 @@ fn header_token_and_health() {
 }
 
 #[test]
+fn report_endpoint_returns_json() {
+    let s = bind();
+    let token = s.token().to_string();
+    let res = request(
+        s,
+        "GET",
+        &format!("/api/report?token={token}&part=plate_hole&min_wall=1"),
+        "",
+        "",
+    );
+    assert!(res.starts_with("HTTP/1.1 200"), "{res}");
+    let payload = res.split("\r\n\r\n").nth(1).unwrap();
+    let v = parse(payload).unwrap();
+    assert_eq!(v.get("part").unwrap().as_str(), Some("plate_hole"));
+    assert!(v.get("analysis").unwrap().get("thickness").is_some());
+    assert!(v.get("mesh").unwrap().get("face_thickness").is_some());
+}
+
+#[test]
 fn malformed_json_and_unknown_endpoints_are_rejected() {
     let s = bind();
     let token = s.token().to_string();
