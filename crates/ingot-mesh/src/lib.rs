@@ -1,1 +1,13 @@
-pub fn todo() {}
+//! Mesh representation, topology, import/export, and spatial acceleration.
+
+pub mod halfedge;
+pub mod manifold;
+pub mod mesh;
+pub mod primitives;
+
+pub use halfedge::{FaceData, HalfEdge, HalfEdgeMesh, VertexData};
+pub use manifold::{analyze, is_watertight_independent, ManifoldReport};
+pub use mesh::{
+    Mesh, MeshError, MeshLimits, MeshSummary, Tri, WeldReport,
+};
+pub use primitives::*;

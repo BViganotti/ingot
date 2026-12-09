@@ -86,8 +86,8 @@ impl Interval {
         }
         // Outward round by one ulp on each side.
         Self {
-            lo: lo.next_down(),
-            hi: hi.next_up(),
+            lo: lo.step_down(),
+            hi: hi.step_up(),
         }
     }
 
@@ -121,12 +121,12 @@ impl Interval {
 
 /// Next representable `f64` downward. A small helper used for outward rounding.
 trait FloatStep {
-    fn next_down(self) -> f64;
-    fn next_up(self) -> f64;
+    fn step_down(self) -> f64;
+    fn step_up(self) -> f64;
 }
 
 impl FloatStep for f64 {
-    fn next_down(self) -> f64 {
+    fn step_down(self) -> f64 {
         if self.is_nan() || self == f64::NEG_INFINITY {
             return self;
         }
@@ -138,7 +138,7 @@ impl FloatStep for f64 {
         f64::from_bits(next)
     }
 
-    fn next_up(self) -> f64 {
+    fn step_up(self) -> f64 {
         if self.is_nan() || self == f64::INFINITY {
             return self;
         }
