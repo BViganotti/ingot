@@ -1,10 +1,12 @@
 //! Mesh representation, topology, import/export, and spatial acceleration.
 
+pub mod bvh;
 pub mod halfedge;
 pub mod manifold;
 pub mod mesh;
 pub mod primitives;
 
+pub use bvh::{Bvh, BvhStats, ClosestHit, Ray, RayHit};
 pub use halfedge::{FaceData, HalfEdge, HalfEdgeMesh, VertexData};
 pub use manifold::{analyze, is_watertight_independent, ManifoldReport};
 pub use mesh::{
