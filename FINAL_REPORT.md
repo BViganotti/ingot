@@ -17,7 +17,7 @@ No external geometry, mesh, CAD, rendering, JSON, or HTTP library is used.
 |---|---|
 | Rust LOC (source + tests + examples + bench + fuzz) | 18,142 |
 | Hand-written source including JS/CSS/HTML | ~19,300 |
-| Commits | 100 |
+| Commits | 101 |
 | Tests | 328 |
 | Integration test files | 38 |
 | Library source files with embedded unit tests | 33 of 44 |
@@ -29,9 +29,10 @@ No external geometry, mesh, CAD, rendering, JSON, or HTTP library is used.
 
 Coverage is not instrumented with an external coverage crate or tool, because
 the project deliberately has no external crates. Coverage is tracked as module
-and acceptance coverage: every library module has a unit-test module, and 38
-cross-crate files exercise each public subsystem plus the acceptance corpus. The
-policy test also asserts that no core module is left without a test entry point.
+and acceptance coverage: 33 of 44 library source files contain embedded unit
+tests, and 38 cross-crate files exercise every public subsystem plus the
+acceptance corpus. The remaining source files are re-export, asset, or small
+entry-point modules exercised by the integration suite.
 
 ## Acceptance evidence
 
