@@ -7,6 +7,7 @@ license = "MIT"
 [dependencies]
 ingot-math = { path = "../ingot-math" }
 ingot-mesh = { path = "../ingot-mesh" }
+ingot-field = { path = "../ingot-field" }
 
 [lib]
 name = "ingot_cam"

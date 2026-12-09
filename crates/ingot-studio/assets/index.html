@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingot Studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">◈</span><span>Ingot</span><span class="sub">CAD / DFM workbench</span></div>
+  <div class="toolbar">
+    <label class="field inline">Part
+      <select id="partSelect"></select>
+    </label>
+    <button id="analyzeBtn" class="primary">Analyze</button>
+    <span id="status" class="status">Loading…</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="viewport">
+    <canvas id="gl"></canvas>
+    <div id="glError" class="gl-error hidden">
+      WebGL is unavailable in this browser. The kernel and DFM API still work.
+    </div>
+    <div class="overlay top-left">
+      <div class="card legend-card">
+        <div class="legend-title">Wall thickness</div>
+        <div id="legendBar" class="legend-bar"></div>
+        <div class="legend-labels"><span id="legendLow">–</span><span id="legendHigh">–</span></div>
+      </div>
+      <div class="view-hint">Drag: orbit · Shift-drag: pan · Wheel: zoom</div>
+    </div>
+    <div class="overlay bottom-left">
+      <div class="card view-card">
+        <label class="check"><input type="checkbox" id="heatmapToggle" checked> Heatmap</label>
+        <label class="check"><input type="checkbox" id="clipToggle"> Cross-section</label>
+        <input type="range" id="clipSlider" min="0" max="1" step="0.005" value="1">
+        <label class="check"><input type="checkbox" id="pathToggle"> Toolpath</label>
+        <button id="resetView" class="ghost">Reset view</button>
+        <button id="clearHighlight" class="ghost">Clear highlight</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>Pull direction</h2>
+      <div class="pull-row">
+        <label>X <input id="pullX" type="number" step="0.1" value="0"></label>
+        <label>Y <input id="pullY" type="number" step="0.1" value="0"></label>
+        <label>Z <input id="pullZ" type="number" step="0.1" value="1"></label>
+      </div>
+      <div class="axis-row">
+        <button class="ghost" data-axis="0,0,1">+Z</button>
+        <button class="ghost" data-axis="0,0,-1">−Z</button>
+        <button class="ghost" data-axis="1,0,0">+X</button>
+        <button class="ghost" data-axis="0,1,0">+Y</button>
+      </div>
+      <h2>Thresholds</h2>
+      <label class="slider">Min wall <output id="minWallOut">1.00</output>
+        <input id="minWall" type="range" min="0.1" max="10" step="0.1" value="1">
+      </label>
+      <label class="slider">Min draft <output id="minDraftOut">1.0</output>
+        <input id="minDraft" type="range" min="0" max="15" step="0.5" value="1">
+      </label>
+      <label class="slider">Tool radius <output id="toolOut">2.0</output>
+        <input id="toolRadius" type="range" min="0.5" max="12" step="0.5" value="2">
+      </label>
+      <div id="modelSteps" class="hint"></div>
+    </section>
+
+    <section class="panel">
+      <h2>DFM report <span id="passBadge" class="badge muted">–</span></h2>
+      <div class="stats" id="stats"></div>
+      <div id="issues" class="issues"></div>
+      <div class="row">
+        <button id="highlightUndercut" class="ghost">Highlight undercut</button>
+        <button id="highlightDraft" class="ghost">Highlight low draft</button>
+      </div>
+      <h3>Features</h3>
+      <div id="features" class="features"><span class="hint">Run an analysis.</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>2.5D CAM</h2>
+      <div class="pull-row">
+        <label>Op <select id="camOp"><option value="pocket">Pocket</option><option value="contour">Contour</option></select></label>
+        <label>Step <input id="camStep" type="number" min="0.1" step="0.1" value="1"></label>
+      </div>
+      <button id="camBtn" class="primary">Generate toolpath</button>
+      <div id="camStats" class="stats"></div>
+      <div id="camIssues" class="issues"></div>
+      <div class="row">
+        <button id="saveGcode" class="ghost" disabled>Download G-code</button>
+        <button id="saveReport" class="ghost" disabled>Download report</button>
+      </div>
+      <pre id="gcode" class="gcode">No toolpath yet.</pre>
+    </section>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

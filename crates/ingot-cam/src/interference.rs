@@ -3,7 +3,9 @@
 use crate::toolpath::{MoveKind, Toolpath};
 use crate::CamError;
 use ingot_math::{Vec3};
+use ingot_field::{PointClass, RayCaster};
 use ingot_mesh::{Bvh, Mesh};
+use ingot_math::Tolerance;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct InterferenceOptions {
@@ -59,6 +61,7 @@ pub fn check(
         });
     }
     let bvh = Bvh::build(mesh).map_err(|_| CamError::EmptyMesh)?;
+    let caster = RayCaster::build(mesh, Tolerance::default()).map_err(|_| CamError::EmptyMesh)?;
     let mut gouges = Vec::new();
     let mut min_clearance = f64::INFINITY;
     let mut checked_points = 0;
@@ -75,17 +78,45 @@ pub fn check(
                 let t = k as f64 / steps as f64;
                 let p = a + (b - a) * t;
                 checked_points += 1;
-                let distance = bvh
-                    .closest_point(mesh, p, f64::INFINITY)
-                    .map(|h| h.distance)
-                    .unwrap_or(f64::INFINITY);
-                let clearance = distance - options.tool_radius;
+                // A point strictly inside the solid is always a gouge.
+                if caster.classify(p) == PointClass::Inside {
+                    gouges.push(Gouge {
+                        segment: si,
+                        point: p,
+                        distance: 0.0,
+                    });
+                    min_clearance = min_clearance.min(-options.tool_radius);
+                    if gouges.len() >= 10_000 {
+                        return Ok(InterferenceReport {
+                            gouges,
+                            min_clearance,
+                            pass: false,
+                            checked_points,
+                        });
+                    }
+                    continue;
+                }
+                let Some(hit) = bvh.closest_point(mesh, p, f64::INFINITY) else {
+                    continue;
+                };
+                // Material below the tool tip has already been removed. A
+                // horizontal floor at the tip is the surface being cut, not a
+                // gouge; vertical walls still count.
+                if hit.point.z < p.z - options.tolerance {
+                    continue;
+                }
+                if let Some(n) = mesh.face_normal(hit.triangle as usize) {
+                    if n.z > 0.7 && hit.point.z <= p.z + options.tolerance {
+                        continue;
+                    }
+                }
+                let clearance = hit.distance - options.tool_radius;
                 min_clearance = min_clearance.min(clearance);
                 if clearance < -options.tolerance {
                     gouges.push(Gouge {
                         segment: si,
                         point: p,
-                        distance,
+                        distance: hit.distance,
                     });
                     if gouges.len() >= 10_000 {
                         return Ok(InterferenceReport {
