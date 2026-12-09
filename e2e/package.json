@@ -1,0 +1,12 @@
+{
+  "name": "ingot-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright scenarios for the Ingot Studio",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}
