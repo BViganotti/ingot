@@ -1,4 +1,4 @@
-/* Ingot Studio — original raw WebGL viewer and DFM client. */
+/* Ingot Studio — original raw WebGL viewer and DFM UI. */
 (() => {
   'use strict';
 
