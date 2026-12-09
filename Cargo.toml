@@ -13,6 +13,20 @@ members = [
     "bench",
     "fuzz",
 ]
+default-members = [
+    ".",
+    "crates/ingot-math",
+    "crates/ingot-mesh",
+    "crates/ingot-field",
+    "crates/ingot-bool",
+    "crates/ingot-dfm",
+    "crates/ingot-model",
+    "crates/ingot-cam",
+    "crates/ingot-json",
+    "crates/ingot-studio",
+    "bench",
+    "fuzz",
+]
 
 [package]
 name = "ingot"
