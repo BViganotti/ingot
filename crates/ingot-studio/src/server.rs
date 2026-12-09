@@ -624,6 +624,9 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, StudioError> {
         }
         buf.extend_from_slice(&tmp[..n]);
     };
+    if header_end > MAX_HEADER {
+        return Err(StudioError::InvalidRequest("header too large".to_string()));
+    }
     let head = std::str::from_utf8(&buf[..header_end])
         .map_err(|_| StudioError::InvalidRequest("headers are not UTF-8".to_string()))?;
     let mut lines = head.split("\r\n");
