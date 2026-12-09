@@ -7,7 +7,7 @@ pub mod report;
 pub mod undercut;
 
 pub use draft::{DraftReport, DraftStatus, FaceDraft};
-pub use features::{Feature, FeatureKind, FeatureOptions, FeatureReport};
+pub use features::{recognize, Feature, FeatureKind, FeatureOptions, FeatureReport};
 pub use reach::ReachReport;
 pub use report::{analyze, DfmIssue, DfmOptions, DfmReport, IssueKind};
 pub use undercut::{UndercutFace, UndercutReason, UndercutReport};
