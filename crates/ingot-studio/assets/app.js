@@ -757,8 +757,39 @@
     $('camOp').addEventListener('change', () => { $('saveGcode').disabled = true; });
   }
 
+  function shortcuts() {
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      switch (e.key.toLowerCase()) {
+        case 'h':
+          $('heatmapToggle').checked = !$('heatmapToggle').checked;
+          state.heatmap = $('heatmapToggle').checked;
+          rebuildGeometry();
+          break;
+        case 'c':
+          $('clipToggle').checked = !$('clipToggle').checked;
+          state.clip = $('clipToggle').checked;
+          break;
+        case 'r':
+          $('resetView').click();
+          break;
+        case 'a':
+          analyze();
+          break;
+        case 'escape':
+          $('clearHighlight').click();
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+    });
+  }
+
   async function main() {
     wiring();
+    shortcuts();
     initGL();
     if (!token) {
       setStatus('Open the tokenized launcher URL', 'error');
