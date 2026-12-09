@@ -346,6 +346,18 @@ impl Mesh {
         }
     }
 
+    /// Ensure the closed mesh has positive signed volume. Returns `true` when
+    /// the winding was flipped. This is useful immediately after import when
+    /// the source convention is unknown.
+    pub fn orient_outward(&mut self) -> bool {
+        if self.signed_volume() < 0.0 {
+            self.flip();
+            true
+        } else {
+            false
+        }
+    }
+
     /// Remove vertices that no triangle references.
     pub fn compact(&mut self) -> usize {
         let mut remap = vec![u32::MAX; self.positions.len()];
