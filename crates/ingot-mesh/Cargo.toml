@@ -1,0 +1,15 @@
+[package]
+name = "ingot-mesh"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ingot-math = { path = "../ingot-math" }
+
+[lib]
+name = "ingot_mesh"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

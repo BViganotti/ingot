@@ -1,0 +1,13 @@
+[package]
+name = "ingot-math"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Vectors, matrices, transforms, intervals, and robust predicates"
+
+[lib]
+name = "ingot_math"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

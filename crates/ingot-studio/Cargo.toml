@@ -1,0 +1,22 @@
+[package]
+name = "ingot-studio"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ingot-math = { path = "../ingot-math" }
+ingot-mesh = { path = "../ingot-mesh" }
+ingot-field = { path = "../ingot-field" }
+ingot-bool = { path = "../ingot-bool" }
+ingot-dfm = { path = "../ingot-dfm" }
+ingot-model = { path = "../ingot-model" }
+ingot-cam = { path = "../ingot-cam" }
+ingot-json = { path = "../ingot-json" }
+
+[lib]
+name = "ingot_studio"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

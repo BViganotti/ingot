@@ -1,0 +1,17 @@
+[package]
+name = "ingot-cam"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ingot-math = { path = "../ingot-math" }
+ingot-mesh = { path = "../ingot-mesh" }
+ingot-field = { path = "../ingot-field" }
+
+[lib]
+name = "ingot_cam"
+path = "src/lib.rs"
+
+[lints]
+workspace = true

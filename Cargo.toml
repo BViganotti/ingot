@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ingot-math",
+    "crates/ingot-mesh",
+    "crates/ingot-field",
+    "crates/ingot-bool",
+    "crates/ingot-dfm",
+    "crates/ingot-model",
+    "crates/ingot-cam",
+    "crates/ingot-json",
+    "crates/ingot-studio",
+    "bench",
+    "fuzz",
+]
+
+[package]
+name = "ingot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Local CAD and manufacturability workbench"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+ingot-math = { path = "crates/ingot-math" }
+ingot-mesh = { path = "crates/ingot-mesh" }
+ingot-field = { path = "crates/ingot-field" }
+ingot-bool = { path = "crates/ingot-bool" }
+ingot-dfm = { path = "crates/ingot-dfm" }
+ingot-model = { path = "crates/ingot-model" }
+ingot-cam = { path = "crates/ingot-cam" }
+ingot-json = { path = "crates/ingot-json" }
+ingot-studio = { path = "crates/ingot-studio" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[lints]
+workspace = true

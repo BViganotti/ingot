@@ -1,0 +1,11 @@
+# Local planning documents. These are not part of the public project.
+PLAN.md
+REQUIREMENTS.md
+AGENT_PROMPT.md
+
+/target
+**/*.rs.bk
+.DS_Store
+node_modules/
+playwright-report/
+test-results/

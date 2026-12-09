@@ -1,0 +1,17 @@
+[package]
+name = "ingot-model"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+ingot-math = { path = "../ingot-math" }
+ingot-mesh = { path = "../ingot-mesh" }
+ingot-bool = { path = "../ingot-bool" }
+
+[lib]
+name = "ingot_model"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
