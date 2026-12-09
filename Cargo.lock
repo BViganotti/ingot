@@ -36,7 +36,6 @@ dependencies = [
 name = "ingot-cam"
 version = "0.1.0"
 dependencies = [
- "ingot-field",
  "ingot-math",
  "ingot-mesh",
 ]
