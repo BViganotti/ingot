@@ -15,9 +15,9 @@ No external geometry, mesh, CAD, rendering, JSON, or HTTP library is used.
 
 | Metric | Value |
 |---|---|
-| Rust LOC (source + tests + examples + bench + fuzz) | 18,142 |
+| Rust LOC (source + tests + examples + bench + fuzz) | 18,143 |
 | Hand-written source including JS/CSS/HTML | ~19,300 |
-| Commits | 104 |
+| Commits | 105 |
 | Tests | 328 |
 | Integration test files | 38 |
 | Library source files with embedded unit tests | 33 of 44 |
