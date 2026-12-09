@@ -574,6 +574,10 @@
     setStatus('Loading part…');
     const mesh = await api(`/api/part?id=${encodeURIComponent(id)}`);
     setMesh(mesh, null, true);
+    const option = $('partSelect').selectedOptions[0];
+    $('modelSteps').textContent = option
+      ? `${option.textContent}: ${mesh.triangle_count} triangles, ${mesh.vertex_count} vertices`
+      : `${mesh.triangle_count} triangles`;
     state.cam = null;
     state.gcode = '';
     state.pathVisible = false;
