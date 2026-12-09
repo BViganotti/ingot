@@ -90,44 +90,60 @@ impl<'a> RayCaster<'a> {
             Vec3::new(0.707_106_781_186_547_6, -0.707_106_781_186_547_6, 0.0),
         ];
         let mut inside_votes = 0;
+        let mut ambiguous = false;
         for d in dirs {
-            if self.parity_inside(p, d) {
-                inside_votes += 1;
+            match self.parity_result(p, d) {
+                Some(true) => inside_votes += 1,
+                Some(false) => {}
+                None => ambiguous = true,
             }
         }
-        if inside_votes >= 2 {
-            PointClass::Inside
-        } else if inside_votes == 0 {
-            PointClass::Outside
-        } else {
-            // Ambiguous parity: settle it with the exact winding number.
+        if ambiguous || inside_votes == 1 {
+            // A ray grazed an edge/vertex, or the rays disagree. Settle it with
+            // the exact winding number.
             if self.winding_number(p) > 0.5 {
                 PointClass::Inside
             } else {
                 PointClass::Outside
             }
+        } else if inside_votes >= 2 {
+            PointClass::Inside
+        } else {
+            PointClass::Outside
         }
     }
 
     /// Parity along a single ray, deduplicating coincident hits at edges.
-    pub fn parity_inside(&self, p: Vec3, dir: Vec3) -> bool {
-        let Some(ray) = Ray::new(p, dir) else {
-            return false;
-        };
+    /// Returns `None` when the ray hits two surfaces at the same parameter,
+    /// which means it grazed an edge and the parity is not trustworthy.
+    pub fn parity_result(&self, p: Vec3, dir: Vec3) -> Option<bool> {
+        let ray = Ray::new(p, dir)?;
         let hits = self.bvh.raycast_all(self.mesh, ray);
         let eps = self.tolerance.linear;
         let mut count = 0usize;
         let mut last_t = f64::NEG_INFINITY;
+        let mut ambiguous = false;
         for hit in hits {
             if hit.t <= eps {
                 continue;
             }
-            if hit.t - last_t > eps * 4.0 {
-                count += 1;
-                last_t = hit.t;
+            if hit.t - last_t <= eps * 4.0 {
+                ambiguous = true;
+                continue;
             }
+            count += 1;
+            last_t = hit.t;
         }
-        count % 2 == 1
+        if ambiguous {
+            None
+        } else {
+            Some(count % 2 == 1)
+        }
+    }
+
+    /// Parity along a single ray; ambiguous edge hits count as outside.
+    pub fn parity_inside(&self, p: Vec3, dir: Vec3) -> bool {
+        self.parity_result(p, dir).unwrap_or(false)
     }
 
     /// Exact sum-of-solid-angles winding number. This is O(triangles) and is
